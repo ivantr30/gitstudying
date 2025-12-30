@@ -1,0 +1,76 @@
+на случай acces denied
+git config --global --unset core.excludesfile
+
+git config --global --unset user.name
+git config --global --unset user.email
+
+git config --global user.name "adeleyeayodeji"
+
+git config --global user.email "biodunhi@gmail.com"
+
+ssh-keygen
+
+//powershell
+
+Get-Content ~/.ssh/id_rsa.pub | Set-Clipboard
+дальше на сайте добавить ключ
+-------
+команды git
+https://git-scm.com/book/ru/v2/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-C%3A-%D0%9A%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B-Git-%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B
+-------
+импортировать приватный репозиторий из github 
+git clone link to the repo<your account or organization>/<repo>.git
+также в разделе developer settings надо поставить свой ключ для доступа и в эклипсе в разделе с аккаунтом вписать никнейм и этот ключ
+или можно не заёбываться и просто скопировать проект и импоритровать его в юнитиэ
+копировать можно через git clone link
+-------
+список инфы о гите
+git config -l --show-origin
+git config -l
+-------
+удаление файла из репозитория и вообще
+git rm FILENAME
+git rm --cached FILENAME
+-------
+команда для показа списка изменений проекта
+git log -4 -p <- изменения файлов
+		 ^
+		сколько версий высветить
+git log --stat
+сколько чего было изменено в каждом файле		
+git log --pretty=full/short/fuller
+насколько подробные данные выводить
+git log --pretty=format:"%s %an"
+							^
+							доп параметр выводящий автора
+							есть к примеру --graph выводящий всё более красиво
+вывод ток названий и количества версий
+-------
+git add .
+git diff --cached
+показывает изменения в текущем, не отправленном, комите
+-------
+git commit --amend --no-edit
+дополняет комит(не рекомендуется к использованию)
+-------
+git reset HEAD FILENAME
+после git add . эта команда нужна чтобы удалять из добавленные файлы
+-------
+git checkout master -- FILEPATH+FILENAME
+откатывает к последней версии
+
+stagin area - файлы, которые можно отправить в коммит, т.е. то, что будет в комите после git add .
+git status: показывает файлы, которые добавлены в staging area
+
+в .gitignore можно игнорировать:
+папки - somefolder/
+файлы - hz.html
+группы файлов или папок, по маске - logs/*.log
+добавлять исключения - !logs/log1.log
+
+git show - полная информация об комитах
+
+git config pull.rebase false - запрещаем rebase при git pull
+
+git tag ... - создаёт тэг на текущий коммит
+git tag - все тэги
