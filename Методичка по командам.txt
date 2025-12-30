@@ -52,6 +52,7 @@ git diff --cached
 -------
 git commit --amend --no-edit
 дополняет комит(не рекомендуется к использованию)
+git commit --amend -m - меняет название коммита
 -------
 git reset HEAD FILENAME
 после git add . эта команда нужна чтобы удалять из добавленные файлы
@@ -73,4 +74,7 @@ git show - полная информация об комитах
 git config pull.rebase false - запрещаем rebase при git pull
 
 git tag ... - создаёт тэг на текущий коммит
+
 git tag - все тэги
+
+git tag -d ... - удаление тэга
